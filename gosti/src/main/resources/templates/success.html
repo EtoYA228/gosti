@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Бронь подтверждена</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/images/icon.png">
+</head>
+<body>
+<header>
+  <a href="/home" class="logo">🏨 Гостинички</a>
+  <nav>
+    <a href="/home">Главная</a>
+  </nav>
+</header>
+
+<main>
+  <h1>✅ Бронь подтверждена!</h1>
+
+  <div class="success-details">
+    <p><strong>Номер брони:</strong> <span th:text="${booking.id}"></span></p>
+    <p><strong>Отель:</strong> <span th:text="${booking.hotel.name}"></span></p>
+    <p><strong>Номер:</strong> <span th:text="${booking.room.type}"></span></p>
+    <p><strong>Имя:</strong> <span th:text="${booking.guestName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${booking.guestEmail}"></span></p>
+    <p><strong>Телефон:</strong> <span th:text="${booking.guestPhone}"></span></p>
+    <p><strong>Даты:</strong> <span th:text="${booking.checkInDate}"></span> — <span th:text="${booking.checkOutDate}"></span>
+      (<span th:text="${nights}"></span> ночей)</p>
+    <p><strong>Итого:</strong> <span th:text="${booking.totalPrice}"></span> ₽</p>
+  </div>
+
+  <a href="/home" class="btn">Вернуться на главную</a>
+</main>
+</body>
+</html>

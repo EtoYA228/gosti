@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Бронирование</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/images/icon.png">
+</head>
+<body>
+<header>
+  <a href="/home" class="logo">🏨 Гостинички</a>
+  <nav>
+    <a href="/home">Главная</a>
+  </nav>
+</header>
+<main class="booking-form">
+  <h1>Оформление брони</h1>
+  <div class="summary">
+    <p><strong>Отель:</strong> <span th:text="${hotel.name}"></span></p>
+    <p><strong>Номер:</strong> <span th:text="${room.type}"></span></p>
+    <p><strong>Даты:</strong> <span th:text="${checkIn}"></span> — <span th:text="${checkOut}"></span>
+      (<span th:text="${nights}"></span> ночей)</p>
+    <p><strong>Цена за ночь:</strong> <span th:text="${room.pricePerNight}"></span> ₽</p>
+    <p><strong>Итого:</strong> <span th:text="${totalPrice}"></span> ₽</p>
+  </div>
+  <form action="/booking/save" method="post">
+    <input type="hidden" name="hotelId" th:value="${hotel.id}">
+    <input type="hidden" name="roomId" th:value="${room.id}">
+    <input type="hidden" name="checkIn" th:value="${checkIn}">
+    <input type="hidden" name="checkOut" th:value="${checkOut}">
+    <input type="hidden" name="totalPrice" th:value="${totalPrice}">
+    <div>
+      <label>Имя *</label>
+      <input type="text" name="guestName" required>
+    </div>
+    <div>
+      <label>Email *</label>
+      <input type="email" name="guestEmail" required>
+    </div>
+    <div>
+      <label>Телефон *</label>
+      <input type="text" name="guestPhone" required>
+    </div>
+    <button type="submit" class="btn">Подтвердить бронь</button>
+  </form>
+</main>
+</body>
+</html>

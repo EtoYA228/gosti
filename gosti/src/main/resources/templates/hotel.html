@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${hotel.name}">Отель</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/images/icon.png">
+</head>
+<body>
+<header>
+  <a href="/home" class="logo">🏨 Гостинички</a>
+  <nav>
+    <a href="/home">Главная</a>
+  </nav>
+</header>
+
+<main>
+  <h1 th:text="${hotel.name}">Название</h1>
+  <p th:text="${hotel.address}">Адрес</p>
+  <p>Звёзды: <span th:text="${hotel.stars}"></span> ★</p>
+
+  <h2>Номера</h2>
+  <div class="rooms">
+    <div class="room-card" th:each="room : ${hotel.rooms}">
+
+
+      <h3 th:text="${room.type}">Тип</h3>
+      <p>Кроватей: <span th:text="${room.beds}"></span></p>
+      <p>Цена: <span th:text="${room.pricePerNight}"></span> ₽/ночь</p>
+      <a th:href="@{/booking(hotelId=${hotel.id}, roomId=${room.id}, checkIn=${checkIn}, checkOut=${checkOut})}"
+         class="btn">Забронировать</a>
+    </div>
+  </div>
+
+  <p>Даты бронирования: <span th:text="${checkIn}"></span> — <span th:text="${checkOut}"></span> (фиксированные)</p>
+</main>
+</body>
+</html>
